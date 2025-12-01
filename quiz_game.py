@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
+# Shebang tells Unix-like shells to locate and run Python 3 via PATH.
 
+# List of dictionaries that ensures each question keeps its own prompt, choices,
+# and answer key packed together instead of managing three separate lists.
 questions = [
     {
         "prompt": "What is the core of Harry Potter's wand?",
         "options": ["A. Dragon heartstring", "B. Unicorn hair", "C. Phoenix feather", "D. Veela hair"],
+        # Stored as a single letter instead of the full option string so
+        # that grading can compare directly against normalized user input.
         "answer": "C"
     },
     {
@@ -54,18 +59,31 @@ questions = [
 ]
 
 def run_quiz(questions):
+    """Run a multiple-choice quiz in the terminal and print the final score."""
+    # Local accumulator; resets to 0 on every call so runs don't leak its real state.
     score = 0
+
+    # Iterates each dict by value, which is cleaner than range(len(questions))
+    # since we don't need the question index.
     for question in questions:
         print(question["prompt"])
+
+        # Unpack the list of formatted choice strings and print each on its own line.
         for option in question["options"]:
             print(option)
+
+        # input() always returns a str; .upper() normalizes "a"/"A" before comparison.
         answer = input("Enter your answer (A, B, C or D): ").upper()
+        
         if answer == question["answer"]:
             print("Correct, hooray!!\n")
-            score += 1
+            score += 1  # Short for score = score + 1.
         else:
             print("Wrong, LOSERRR!!! The correct answer was", question["answer"], "\n")
 
+    # f-string evaluates expressions at runtime.
+    # len(questions) makes the total stay accurate even if items are added or removed from the list.
     print(f"You got {score} out of {len(questions)} questions correct.")
 
+# Entry point: passes the module-level 'questions' list as the 'questions' parameter.
 run_quiz(questions)
